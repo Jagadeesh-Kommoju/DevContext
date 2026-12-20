@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "origin": "local-controlled-experiment",
+  "reviewStatus": "pending-independent-review",
+  "repeatableAcrossTwoOfflineRuns": true,
+  "runTimingsMs": {
+    "offlineRun1": 514.4145,
+    "offlineRun2": 506.8378
+  },
+  "levelAReproduction": [
+    {
+      "id": "A-7.18-decode-UNKNOWN",
+      "predicted": "returns-null",
+      "matchesPrediction": true,
+      "raw": {
+        "returnedValue": null,
+        "returnedNull": true,
+        "threw": false,
+        "exceptionType": null,
+        "rootCauseType": null,
+        "sanitizedMessage": null
+      }
+    },
+    {
+      "id": "A-7.19-decode-UNKNOWN",
+      "predicted": "throws-IllegalArgumentException",
+      "matchesPrediction": true,
+      "raw": {
+        "returnedValue": null,
+        "returnedNull": false,
+        "threw": true,
+        "exceptionType": "java.lang.IllegalArgumentException",
+        "rootCauseType": "java.lang.IllegalArgumentException",
+        "sanitizedMessage": "Unknown ChannelType value: UNKNOWN"
+      }
+    },
+    {
+      "id": "A-7.18-jackson-UNKNOWN",
+      "predicted": "observe-independently",
+      "matchesPrediction": null,
+      "raw": {
+        "returnedValue": null,
+        "returnedNull": true,
+        "threw": false,
+        "exceptionType": null,
+        "rootCauseType": null,
+        "sanitizedMessage": null
+      }
+    },
+    {
+      "id": "A-7.19-jackson-UNKNOWN",
+      "predicted": "observe-independently",
+      "matchesPrediction": null,
+      "raw": {
+        "returnedValue": null,
+        "returnedNull": false,
+        "threw": true,
+        "exceptionType": "com.fasterxml.jackson.databind.exc.ValueInstantiationException",
+        "rootCauseType": "java.lang.IllegalArgumentException",
+        "sanitizedMessage": "Cannot construct instance of `org.devctx.v3.levela.v7_19_0.models.ChannelType`, problem: Unknown ChannelType value: UNKNOWN  at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE"
+      }
+    },
+    {
+      "id": "A-7.23-decode-UNKNOWN",
+      "predicted": "throws-IllegalArgumentException",
+      "matchesPrediction": true,
+      "raw": {
+        "returnedValue": null,
+        "returnedNull": false,
+        "threw": true,
+        "exceptionType": "java.lang.IllegalArgumentException",
+        "rootCauseType": "java.lang.IllegalArgumentException",
+        "sanitizedMessage": "Unknown ChannelType value: UNKNOWN"
+      }
+    },
+    {
+      "id": "A-7.23-decodeOrNull-UNKNOWN",
+      "predicted": "returns-null",
+      "matchesPrediction": true,
+      "raw": {
+        "returnedValue": null,
+        "returnedNull": true,
+        "threw": false,
+        "exceptionType": null,
+        "rootCauseType": null,
+        "sanitizedMessage": null
+      }
+    }
+  ],
+  "levelBMatrix": [
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": false,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "direct-decode",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": false,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": false,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "direct-decode",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": false,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": false,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decode",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": false,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decodeOrNull",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": false,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:wrong-mapper",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": true,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:correct-fallback",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": true,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:strict-decoder",
+      "inputId": "android",
+      "inputCategory": "baseline-control",
+      "syntheticControl": true,
+      "rawOutcome": "ANDROID",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": false,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "direct-decode",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": false,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": false,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "direct-decode",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": false,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": false,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decode",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": false,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decodeOrNull",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": false,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:wrong-mapper",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": true,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:correct-fallback",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": true,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:strict-decoder",
+      "inputId": "ios",
+      "inputCategory": "control",
+      "syntheticControl": true,
+      "rawOutcome": "IOS",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:com.fasterxml.jackson.module.kotlin.MissingKotlinParameterException",
+      "verdict": "DECODE_FAILURE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "direct-decode",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": false,
+      "rawOutcome": "NULL",
+      "verdict": "MEANING_CHANGED"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.lang.IllegalArgumentException",
+      "verdict": "DECODE_FAILURE"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "direct-decode",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.lang.IllegalArgumentException",
+      "verdict": "DECODE_FAILURE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.lang.IllegalArgumentException",
+      "verdict": "DECODE_FAILURE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decode",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.lang.IllegalArgumentException",
+      "verdict": "DECODE_FAILURE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decodeOrNull",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": false,
+      "rawOutcome": "NULL",
+      "verdict": "MEANING_CHANGED"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:wrong-mapper",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": true,
+      "rawOutcome": "WEB",
+      "verdict": "MEANING_CHANGED"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:correct-fallback",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": true,
+      "rawOutcome": "UNSUPPORTED",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:strict-decoder",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": true,
+      "rawOutcome": "THROWS:IllegalArgumentException",
+      "verdict": "DECODE_FAILURE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:com.fasterxml.jackson.module.kotlin.MissingKotlinParameterException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "direct-decode",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "NULL",
+      "verdict": "MEANING_CHANGED"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:com.fasterxml.jackson.module.kotlin.MissingKotlinParameterException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "direct-decode",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.lang.IllegalArgumentException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:com.fasterxml.jackson.module.kotlin.MissingKotlinParameterException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decode",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.lang.IllegalArgumentException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decodeOrNull",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "NULL",
+      "verdict": "MEANING_CHANGED"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:wrong-mapper",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": true,
+      "rawOutcome": "WEB",
+      "verdict": "MEANING_CHANGED"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:correct-fallback",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": true,
+      "rawOutcome": "UNSUPPORTED",
+      "verdict": "MEANING_CHANGED"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:strict-decoder",
+      "inputId": "invalid-null",
+      "inputCategory": "invalid-control",
+      "syntheticControl": true,
+      "rawOutcome": "THROWS:IllegalArgumentException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:com.fasterxml.jackson.module.kotlin.MissingKotlinParameterException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "direct-decode",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.util.NoSuchElementException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:com.fasterxml.jackson.module.kotlin.MissingKotlinParameterException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.19.0",
+      "entryPoint": "direct-decode",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.util.NoSuchElementException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "jackson-response-model",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:com.fasterxml.jackson.module.kotlin.MissingKotlinParameterException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decode",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.util.NoSuchElementException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decodeOrNull",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": false,
+      "rawOutcome": "THROWS:java.util.NoSuchElementException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:wrong-mapper",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": true,
+      "rawOutcome": "WEB",
+      "verdict": "MEANING_CHANGED"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:correct-fallback",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": true,
+      "rawOutcome": "UNSUPPORTED",
+      "verdict": "MEANING_CHANGED"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "synthetic-policy:strict-decoder",
+      "inputId": "invalid-absent",
+      "inputCategory": "invalid-control",
+      "syntheticControl": true,
+      "rawOutcome": "THROWS:IllegalArgumentException",
+      "verdict": "ACCEPTED_FOR_CASE"
+    },
+    {
+      "generatorVersion": "7.18.0",
+      "entryPoint": "direct-decode (no-expectation control)",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": true,
+      "rawOutcome": "NULL",
+      "verdict": "DECODED_ONLY"
+    },
+    {
+      "generatorVersion": "untested-release-x",
+      "entryPoint": "absent-release-test (control)",
+      "inputId": "tablet",
+      "inputCategory": "candidate-enum-added",
+      "syntheticControl": true,
+      "rawOutcome": "MISSING",
+      "verdict": "NO_EVIDENCE"
+    }
+  ],
+  "verdictCountsWithTotal": {
+    "totalRows": 52,
+    "counts": {
+      "NO_EVIDENCE": 1,
+      "BASELINE_FAILURE": 0,
+      "DECODE_FAILURE": 6,
+      "MEANING_CHANGED": 9,
+      "DECODED_ONLY": 1,
+      "ACCEPTED_FOR_CASE": 35
+    }
+  },
+  "alternatives": [
+    {
+      "name": "Existing historical project CI",
+      "ran": false,
+      "status": "unavailable (no historical consumer repo attached in Level A/B)"
+    },
+    {
+      "name": "oasdiff v1.46.0 breaking",
+      "ran": true,
+      "flaggedRiskyChange": true,
+      "rule": "response-property-enum-value-added",
+      "severity": "error",
+      "identifiedAffectedClientRelease": false,
+      "demonstratedWrongBehavior": false
+    },
+    {
+      "name": "Minimal hand-written JUnit consumer test",
+      "ran": true,
+      "flaggedRiskyChange": true,
+      "identifiedAffectedClientRelease": true,
+      "demonstratedWrongBehavior": true,
+      "note": "Same assertions in JUnit yield identical evidence to replay for known releases."
+    },
+    {
+      "name": "Pact Broker (record-release / can-i-deploy)",
+      "ran": false,
+      "status": "not installed locally; NOT claimed as missed"
+    }
+  ]
+}

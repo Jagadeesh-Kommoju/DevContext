@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "origin": "local-controlled-experiment",
+  "reviewStatus": "pending-independent-review",
+  "generatedAt": "2026-12-20T08:37:07.392Z",
+  "frozenPlanDigests": "plan.md=9529ab7af817ab24c5abef0904e153da9c3f24ea4baf45246c009e9272d6435e\npredictions.json=b2600156a634b2869c776d0737e7be2767457a4f96ccbc792f629b8674b0f497",
+  "runtime": {
+    "javaVersion": "17.0.21.1",
+    "javaVendor": "Microsoft",
+    "osName": "Windows 11",
+    "osArch": "amd64",
+    "kotlinStdlib": "2.0.21",
+    "jacksonVersion": "2.18.3",
+    "junitVersion": "5.11.4"
+  },
+  "acquiredArtifacts": [
+    {
+      "artifact": "org.openapitools:openapi-generator-cli:7.18.0",
+      "source": "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.18.0/openapi-generator-cli-7.18.0.jar",
+      "upstreamSha1": "8bd615a50b15ebf5be30e612af112526a6e81ac4",
+      "localSha1": "8bd615a50b15ebf5be30e612af112526a6e81ac4",
+      "localSha256": "35fdd19079f5fb37cf8074f48db825bdedc02c1b8264261bf283d9394d98a285",
+      "verified": true
+    },
+    {
+      "artifact": "org.openapitools:openapi-generator-cli:7.19.0",
+      "source": "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.19.0/openapi-generator-cli-7.19.0.jar",
+      "upstreamSha1": "fc784e487445dea46ea2a1bbcf0053315685bd93",
+      "localSha1": "fc784e487445dea46ea2a1bbcf0053315685bd93",
+      "localSha256": "3d8140c691410e0004b1bb9b1e431c1293734830f30d6d5922f8e5dbf2e42e19",
+      "verified": true
+    },
+    {
+      "artifact": "org.openapitools:openapi-generator-cli:7.23.0",
+      "source": "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar",
+      "upstreamSha1": "4f4bb6d9c966a1e6353820b6e494a24269e9f2a5",
+      "localSha1": "4f4bb6d9c966a1e6353820b6e494a24269e9f2a5",
+      "localSha256": "cb087e40001e31eb08ef6140dd5de10938dbeb89016a1fe0481eaa25cd569026",
+      "verified": true
+    },
+    {
+      "artifact": "oasdiff:v1.46.0:windows-amd64",
+      "source": "https://github.com/oasdiff/oasdiff/releases/download/v1.46.0/oasdiff_1.46.0_windows_amd64.tar.gz",
+      "upstreamSha256": "972b2ebd524e16100839f1e476f4844df4fa2e3ed88ccbabc3e5406eb48a5474",
+      "localArchiveSha256": "972b2ebd524e16100839f1e476f4844df4fa2e3ed88ccbabc3e5406eb48a5474",
+      "localExeSha256": "d9a5217c243f6fabf8e25e4b5cf9cef51d631665764716281d8221eb315ebbe2",
+      "verified": true
+    }
+  ],
+  "generationManifestCount": 6,
+  "offlineRunHashes": {
+    "run1Sha256": "d33bc087ee48b6a0bed53c593cd3167e4625e711e668f966c01173745a84a1d6",
+    "run2Sha256": "45ad52437bc3aa4658d85d41d801159d7c31379687d81857be3bd8eeeb87a7f4",
+    "normalizedOutputsIdentical": true
+  },
+  "oasdiffRun": {
+    "version": "v1.46.0",
+    "findingsCount": 1,
+    "findingSummary": [
+      {
+        "id": "response-property-enum-value-added",
+        "text": "added the new `TABLET` enum value to the `channel` response property for the response status `200`",
+        "comment": "The server may now return a value the previous contract excluded, so a client written against it may not handle the response. If the value set is meant to grow, declare it with x-extensible-enum.",
+        "level": 3,
+        "operation": "GET",
+        "operationId": "getChannel",
+        "path": "/channel",
+        "section": "paths",
+        "revisionSource": {
+          "file": "v3-experiment/experiment/specs/level-b-candidate.yaml",
+          "line": 31,
+          "column": 11
+        },
+        "fingerprint": "faa700e89967"
+      }
+    ]
+  },
+  "note": "Digest identifies content, not authorship. Example-only synthetic policy rows are marked syntheticControl=true."
+}

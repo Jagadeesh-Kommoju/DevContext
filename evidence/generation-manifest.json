@@ -1,0 +1,350 @@
+﻿[
+    {
+        "level":  "A",
+        "generatorVersion":  "7.18.0",
+        "inputSpec":  "level-a-channel-enum.yaml",
+        "inputSha256":  "5b9131f41f5c73e9ac27ea5b4800bfbb4ba9851ed719f91774472967095d563c",
+        "cliArgs":  [
+                        "generate",
+                        "-g",
+                        "kotlin",
+                        "-i",
+                        "level-a-channel-enum.yaml",
+                        "-o",
+                        "generated/level-a-7.18.0",
+                        "--additional-properties=library=jvm-spring-webclient,serializationLibrary=jackson,packageName=org.devctx.v3.levela.v7_18_0,modelPackage=org.devctx.v3.levela.v7_18_0.models,apiPackage=org.devctx.v3.levela.v7_18_0.apis"
+                    ],
+        "generatedKotlinFiles":  [
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_18_0/infrastructure/ApiAbstractions.kt",
+                                         "sha256":  "cdde9a8e6625b48f2fbedd54d6f8788163a6b28aea4e39702f2d6d09056a481b"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_18_0/infrastructure/ApiClient.kt",
+                                         "sha256":  "3618355fb5160b53b137b3ffba31f8cf61c04d24f081670218674631d1415765"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_18_0/infrastructure/PartConfig.kt",
+                                         "sha256":  "0346bf2d4a7052272e0e3524dc7fac2ea7a7a1864491b02e8e6919b90067c8fc"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_18_0/infrastructure/RequestConfig.kt",
+                                         "sha256":  "73fad28dde37d4335686d833f52d91897f4ec00d93d8a446084380a3a7479caf"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_18_0/infrastructure/RequestMethod.kt",
+                                         "sha256":  "2121a841009c7293037f09934311e54d58286b3bbc6f402f9d76524fc9fd595e"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_18_0/infrastructure/Serializer.kt",
+                                         "sha256":  "46c1127b2c99dd8a17eb02de3182aa3a2e817841ead714e8765c8bf7e4f139ee"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_18_0/models/ChannelType.kt",
+                                         "sha256":  "a03a0ceeeffd10da15f2be0dbdc43108762501b95a5f7f8ff82527864000cf8e"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levela/v7_18_0/models/ChannelTypeTest.kt",
+                                         "sha256":  "64c5fe576bd03b562fe60909a16e834faaec1aa3e42e5c7e7e2efce74ee59e5c"
+                                     }
+                                 ]
+    },
+    {
+        "level":  "B",
+        "generatorVersion":  "7.18.0",
+        "inputSpec":  "level-b-baseline.yaml",
+        "inputSha256":  "3a4f20570198927555ce67ccb9246499b48b37999852825afd47ec817c458427",
+        "cliArgs":  [
+                        "generate",
+                        "-g",
+                        "kotlin",
+                        "-i",
+                        "level-b-baseline.yaml",
+                        "-o",
+                        "generated/level-b-7.18.0",
+                        "--additional-properties=library=jvm-spring-webclient,serializationLibrary=jackson,packageName=org.devctx.v3.levelb.v7_18_0,modelPackage=org.devctx.v3.levelb.v7_18_0.models,apiPackage=org.devctx.v3.levelb.v7_18_0.apis"
+                    ],
+        "generatedKotlinFiles":  [
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_18_0/apis/DefaultApi.kt",
+                                         "sha256":  "85d31a250e28e5764644bc90e3675a77fa17f2be2d22861ea651968cc30b7468"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_18_0/infrastructure/ApiAbstractions.kt",
+                                         "sha256":  "e79dd589fda0dc73508a47360b0a3a6052d66d74839a38ccfef45f6b258d0c9e"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_18_0/infrastructure/ApiClient.kt",
+                                         "sha256":  "c7016dc0a6396cab7b25eb3ecceaec0caa42aa4620b3bfdb3c4ab135956a1905"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_18_0/infrastructure/PartConfig.kt",
+                                         "sha256":  "f30747ebc74d7d58c2c8188ea28d242f2706cd53b1e10e468f39fbb723a67a48"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_18_0/infrastructure/RequestConfig.kt",
+                                         "sha256":  "ddc1cd9e7a6b4f6237b56ecf3bd1dc724ad10398caae46e654d559b002a903bc"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_18_0/infrastructure/RequestMethod.kt",
+                                         "sha256":  "fcc90889fed9704ffeb4d275ef8b796cc92d672381177b4f71fec2c2df06e390"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_18_0/infrastructure/Serializer.kt",
+                                         "sha256":  "dbd836599d2c8e843f5e6fccc4f1df372f7c3ec054e82997e57ee3f2a8c5c493"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_18_0/models/ChannelResponse.kt",
+                                         "sha256":  "ddc205f6e0fbc78a058a7f446f27a56d6cc1aab0fdd6739b397e810b761a6cbc"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_18_0/models/ChannelType.kt",
+                                         "sha256":  "8d7bf425ebaaa3f7ca59a22a5605115ac44d3d243324744f22ee1fdc04da5946"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levelb/v7_18_0/apis/DefaultApiTest.kt",
+                                         "sha256":  "0080aa836602d52c2bbb11d6fa05ec4c3b28653e8fffed9994e0304ff9d1ce0a"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levelb/v7_18_0/models/ChannelResponseTest.kt",
+                                         "sha256":  "5743051427f5913f0ea4a4e15c18233a6b51c410346694628c3dd4999f9dd21d"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levelb/v7_18_0/models/ChannelTypeTest.kt",
+                                         "sha256":  "17eb78dff94f2a216aabf0a89beb60ee5b29fcb6fc21e4a6fb48148d5f69bdcd"
+                                     }
+                                 ]
+    },
+    {
+        "level":  "A",
+        "generatorVersion":  "7.19.0",
+        "inputSpec":  "level-a-channel-enum.yaml",
+        "inputSha256":  "5b9131f41f5c73e9ac27ea5b4800bfbb4ba9851ed719f91774472967095d563c",
+        "cliArgs":  [
+                        "generate",
+                        "-g",
+                        "kotlin",
+                        "-i",
+                        "level-a-channel-enum.yaml",
+                        "-o",
+                        "generated/level-a-7.19.0",
+                        "--additional-properties=library=jvm-spring-webclient,serializationLibrary=jackson,packageName=org.devctx.v3.levela.v7_19_0,modelPackage=org.devctx.v3.levela.v7_19_0.models,apiPackage=org.devctx.v3.levela.v7_19_0.apis"
+                    ],
+        "generatedKotlinFiles":  [
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_19_0/infrastructure/ApiAbstractions.kt",
+                                         "sha256":  "016d4ac3a0edfcb5621e06483fbb0bf34d67cc430161a53f4d806d573003449c"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_19_0/infrastructure/ApiClient.kt",
+                                         "sha256":  "3480682e59edc30a4e7d1a557528b600bcb3d4d4f44bffe4082260cbab3b01de"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_19_0/infrastructure/PartConfig.kt",
+                                         "sha256":  "8de63ee645aa0cbd4b13d12a5610e2e0e74e2da2dbb5ec9cf8818d6ef4b77651"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_19_0/infrastructure/RequestConfig.kt",
+                                         "sha256":  "11269692ce163625ea4dae89de4a7ac6f34c2e55d78667b4cfd46cf55280cc35"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_19_0/infrastructure/RequestMethod.kt",
+                                         "sha256":  "4f0309c61b91481a6d14df18b5d41660218907011210de12bb92b1676f24097b"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_19_0/infrastructure/Serializer.kt",
+                                         "sha256":  "df5c296d8deac798f2199e128f72902a3c58a522aa1b65c8122cfd3725cfeaf2"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_19_0/models/ChannelType.kt",
+                                         "sha256":  "a42f604ff49deb6f043defaec8eb88a34e7abdbe7e060dd426138da788763b10"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levela/v7_19_0/models/ChannelTypeTest.kt",
+                                         "sha256":  "25c87f4ad3639e5c4059485e35b46ea155042f241ba4771baffe274d62ffbdc3"
+                                     }
+                                 ]
+    },
+    {
+        "level":  "B",
+        "generatorVersion":  "7.19.0",
+        "inputSpec":  "level-b-baseline.yaml",
+        "inputSha256":  "3a4f20570198927555ce67ccb9246499b48b37999852825afd47ec817c458427",
+        "cliArgs":  [
+                        "generate",
+                        "-g",
+                        "kotlin",
+                        "-i",
+                        "level-b-baseline.yaml",
+                        "-o",
+                        "generated/level-b-7.19.0",
+                        "--additional-properties=library=jvm-spring-webclient,serializationLibrary=jackson,packageName=org.devctx.v3.levelb.v7_19_0,modelPackage=org.devctx.v3.levelb.v7_19_0.models,apiPackage=org.devctx.v3.levelb.v7_19_0.apis"
+                    ],
+        "generatedKotlinFiles":  [
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_19_0/apis/DefaultApi.kt",
+                                         "sha256":  "33a3d1e0ec5247679a79287ee2551c9b93883aab7e91a56360f2087594d83522"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_19_0/infrastructure/ApiAbstractions.kt",
+                                         "sha256":  "de1e43605773108730a0260c87faa6cbf150b38b255ac277543c7bd18e623c66"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_19_0/infrastructure/ApiClient.kt",
+                                         "sha256":  "f882d589c7bbace4c4eb4d12b9aee2f033db1adc5534edf80abe75d7884b3ae7"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_19_0/infrastructure/PartConfig.kt",
+                                         "sha256":  "edda551dc0d2191eb98d4e0215e309660fef80326406d7aec9d70890566dfab0"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_19_0/infrastructure/RequestConfig.kt",
+                                         "sha256":  "106b1b4782387d9b7a92e9d6568d329acdcace1f330337c7177a574eac17602b"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_19_0/infrastructure/RequestMethod.kt",
+                                         "sha256":  "08efefa20ed091e75822cfec806d96646b98c1a443c899d31b14fd0f37ab0a8a"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_19_0/infrastructure/Serializer.kt",
+                                         "sha256":  "be053ae21a5938e83cd73995a13e043e7f107819b106f8c54b1d436ecbd3c5a4"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_19_0/models/ChannelResponse.kt",
+                                         "sha256":  "ac7d50ad2e4ba9f63500b8de9f0c4f19f566d6110cabde4d3301ced7ce6e37ec"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_19_0/models/ChannelType.kt",
+                                         "sha256":  "63d20d9d430b692d4647792009c0a1650c94ada5f2ed14b5c77f64225e27e57e"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levelb/v7_19_0/apis/DefaultApiTest.kt",
+                                         "sha256":  "a4f22b70bf85a2a461b3824922c9ea4172cedd01b98dba0c1958a69966263521"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levelb/v7_19_0/models/ChannelResponseTest.kt",
+                                         "sha256":  "9989f1dbb88f1c9fe8780db966e65f9a83fe6db6d4d0f6c20615b0dace80cdb5"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levelb/v7_19_0/models/ChannelTypeTest.kt",
+                                         "sha256":  "1379d816f093b98ca943caf5dd24265326931fbe11bb3b33eb152af163f4bd6d"
+                                     }
+                                 ]
+    },
+    {
+        "level":  "A",
+        "generatorVersion":  "7.23.0",
+        "inputSpec":  "level-a-channel-enum.yaml",
+        "inputSha256":  "5b9131f41f5c73e9ac27ea5b4800bfbb4ba9851ed719f91774472967095d563c",
+        "cliArgs":  [
+                        "generate",
+                        "-g",
+                        "kotlin",
+                        "-i",
+                        "level-a-channel-enum.yaml",
+                        "-o",
+                        "generated/level-a-7.23.0",
+                        "--additional-properties=library=jvm-spring-webclient,serializationLibrary=jackson,packageName=org.devctx.v3.levela.v7_23_0,modelPackage=org.devctx.v3.levela.v7_23_0.models,apiPackage=org.devctx.v3.levela.v7_23_0.apis"
+                    ],
+        "generatedKotlinFiles":  [
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_23_0/infrastructure/ApiAbstractions.kt",
+                                         "sha256":  "df495f5b87eacb404da1f46a1f28f244ecb4e44b20fc5f242deb828d4bba3a19"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_23_0/infrastructure/ApiClient.kt",
+                                         "sha256":  "c397e1264c4bf87ec096258e026f8bd0f6c93b6f8f8872cba976bd08261a7a7b"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_23_0/infrastructure/PartConfig.kt",
+                                         "sha256":  "7c90c16d1b70536dd930ca8b583de2a2714b84e89a69dc7a15a133918fc98a66"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_23_0/infrastructure/RequestConfig.kt",
+                                         "sha256":  "f240b9036df017c95b6dae15914848e44975f75fa84ae20fb19811f711626609"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_23_0/infrastructure/RequestMethod.kt",
+                                         "sha256":  "d282253a97299ad7a08dc18cafbdbefacb80a0914fce389f7e8829c4c52b3c3b"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_23_0/infrastructure/Serializer.kt",
+                                         "sha256":  "cc34f402d02484742c6236fb4a43ec6dc2b4c142ead99ff8f00b94b858234815"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levela/v7_23_0/models/ChannelType.kt",
+                                         "sha256":  "52d865848b0a810665597f5cf43999ef3d1c597581ebb76e244f001423469561"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levela/v7_23_0/models/ChannelTypeTest.kt",
+                                         "sha256":  "16033504dca5066794cfc8ffa0541f5524f0f0d8b3951dcde5430efba0bd2c1d"
+                                     }
+                                 ]
+    },
+    {
+        "level":  "B",
+        "generatorVersion":  "7.23.0",
+        "inputSpec":  "level-b-baseline.yaml",
+        "inputSha256":  "3a4f20570198927555ce67ccb9246499b48b37999852825afd47ec817c458427",
+        "cliArgs":  [
+                        "generate",
+                        "-g",
+                        "kotlin",
+                        "-i",
+                        "level-b-baseline.yaml",
+                        "-o",
+                        "generated/level-b-7.23.0",
+                        "--additional-properties=library=jvm-spring-webclient,serializationLibrary=jackson,packageName=org.devctx.v3.levelb.v7_23_0,modelPackage=org.devctx.v3.levelb.v7_23_0.models,apiPackage=org.devctx.v3.levelb.v7_23_0.apis"
+                    ],
+        "generatedKotlinFiles":  [
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_23_0/apis/DefaultApi.kt",
+                                         "sha256":  "d10c5b66dc1f6151cb13cdfe4e36745cf33359d8d96d6e29825cf0ea5c58fffd"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_23_0/infrastructure/ApiAbstractions.kt",
+                                         "sha256":  "dd5ab027e8fba5fc7c8e51e35527228a0849f3c990d5d428f3eade7a836134d4"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_23_0/infrastructure/ApiClient.kt",
+                                         "sha256":  "aa21bd3d0c5c1e351e59d4e600bc422201f9a3db4bacd60b7deabddf0c960f09"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_23_0/infrastructure/PartConfig.kt",
+                                         "sha256":  "98916239843296ff8009a577b39b42566312d65c54ed7a9d0e34cde1927db7f4"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_23_0/infrastructure/RequestConfig.kt",
+                                         "sha256":  "c1f37cca449ded2a5a350a110db2e63862ec7dd18ee0fd1bc9b1099df6c441ea"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_23_0/infrastructure/RequestMethod.kt",
+                                         "sha256":  "9f88a4b294fdba5d4308f1e9af28a5b2441028099f35524c9520d280cb0f427e"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_23_0/infrastructure/Serializer.kt",
+                                         "sha256":  "095397f045f27153374be816dfd1bed0a1e913f32c56f1942a0fa20292e50d32"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_23_0/models/ChannelResponse.kt",
+                                         "sha256":  "59253071089c2c89d01836f16ac2573814405511b4981f252b187e25c6e563e3"
+                                     },
+                                     {
+                                         "relPath":  "src/main/kotlin/org/devctx/v3/levelb/v7_23_0/models/ChannelType.kt",
+                                         "sha256":  "67e54cb83ea22fb91b448acf6ed352b7f95e2d943a0d49ec82fbdfebb5a72022"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levelb/v7_23_0/apis/DefaultApiTest.kt",
+                                         "sha256":  "f94cdf75e5a5941c954d32c8724ff4b7d9b7da4ef741b700e40ac8da2bd65063"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levelb/v7_23_0/models/ChannelResponseTest.kt",
+                                         "sha256":  "a92e9ff3c4d0f570bcfa9449ce1ef635fd71d096644bf43b1d3dcdb9cb3f1471"
+                                     },
+                                     {
+                                         "relPath":  "src/test/kotlin/org/devctx/v3/levelb/v7_23_0/models/ChannelTypeTest.kt",
+                                         "sha256":  "67b17fe62ef2d3241446f4ebc1bcbcc7808a0197ddee8015ae5abe71432e62b0"
+                                     }
+                                 ]
+    }
+]
