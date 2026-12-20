@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a detector, adapter, rule pack, drift check, or CLI improvement.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What real engineering pain does this solve and who experiences it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Keep it minimal, reversible, and offline/privacy-first.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
