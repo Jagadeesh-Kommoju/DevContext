@@ -4,12 +4,17 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   {
     ignores: [
-      "archive/**",
       "dist/**",
       "coverage/**",
       "node_modules/**",
       "tests/fixtures/**",
       "*.tgz",
+      ".tools/**",
+      "generated/**",
+      "build/**",
+      ".gradle/**",
+      "harness/build/**",
+      "harness/.gradle/**",
     ],
   },
   eslint.configs.recommended,
@@ -45,6 +50,7 @@ export default tseslint.config(
         process: "readonly",
         Buffer: "readonly",
         performance: "readonly",
+        URL: "readonly",
       },
     },
   },

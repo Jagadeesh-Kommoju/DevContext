@@ -4,6 +4,14 @@ coverage/
 *.tgz
 .devcontext/backups/
 .devcontext/cache/
+.tools/
+generated/
+build/
+.gradle/
+harness/build/
+harness/.gradle/
+*.jar
+*.tar.gz
 .env
 .env.*
 !.env.example
