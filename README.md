@@ -1,102 +1,127 @@
-# DevContext _(working name — v0.1 private prototype)_
+# DevContext
 
-> **The question this tool helps answer:**  
-> _"After fixing this mistake, can I trust a small check to catch it next time without interrupting correct work?"_
+## What Is the Idea?
 
-DevContext is an **offline-by-design, single-runtime-dependency (`typescript@6.0.3`, 0 transitive deps)** CLI prototype. It lets a maintainer compare a small before/after TypeScript fix, replay a proposed scoped detector against independent near misses and a negative control, interactively approve it in a TTY (bound with HMAC-SHA256 to one physical project and expiring after 90 days), check changed files in read-only mode, and preview a fixed-template, prompt-safe summary.
+Most engineering rules, AI instructions, and schema checks fail in one of two ways: they either **cry wolf on valid code** or **miss what actually breaks when code runs**.
 
-> **Pre-release notice:** Public npm names `devcontext` (`aurda012/devcontext`) and `devcontext-cli` are already taken as of 2026-12-20. Package stays `"private": true` pending ownership, license, name, and security review. Novelty and demand are **unproven**. Prior v1 prototype files are preserved under `archive/v1/`.
+**DevContext** tests one simple, practical idea:
+
+> **Before trusting a check — or shipping an API change — replay small concrete examples against real code and show exactly what passes, what fails, and what stays silent.**
+
+This repository contains two working local prototypes exploring that idea side by side:
+
+### 1. Mistake-to-Check CLI (`src/`, `demo/`, `tests/`)
+
+**Question:** _"After fixing a bug, can I trust a small check to catch it next time without interrupting correct work?"_
+
+- **Example:** In a scheduling app, `0` minutes is a valid reminder delay.
+  - Buggy: `const delay = settings.reminderMinutes || 15` (`0` silently becomes `15`!)
+  - Fixed: `const delay = settings.reminderMinutes ?? 15` (`0` survives)
+  - Valid near miss: `const title = settings.title || "Reminder"` (`""` _should_ become `"Reminder"` — so replacing every `||` with `??` would break valid code)
+- **Workflow:** Compare before/after syntax in memory → replay against the fix, a distinct recurrence, near misses, comments/strings, exceptions, and a negative control → require interactive human TTY approval (bound to one project via HMAC-SHA256, expires in 90 days) → warn on scoped files → preview a short fixed-template AI summary (no raw source, comments, prose, or paths).
+- **Zero model training, zero cloud, zero telemetry, 1 runtime dependency (`typescript@6.0.3`, 0 transitive deps).**
+
+### 2. Frozen Client API Replay Experiment (`experiment/`, `harness/`, `evidence/`, `reports/`)
+
+**Question:** _"If a backend adds an enum value like `TABLET`, what actually happens inside older client releases already shipped?"_
+
+- We generated **real** Kotlin models using released `openapi-generator-cli` **`7.18.0`**, **`7.19.0`**, and **`7.23.0`** (verified against Maven Central SHA-1 digests) and replayed `GET /channel` payloads offline on OpenJDK 17 / Kotlin `2.0.21` / Jackson `2.18.3` / JUnit `5.11.4`.
+- **What replay revealed that schema diff alone (`oasdiff`) could not:**
+  - `oasdiff v1.46.0` correctly flagged `TABLET` as `error [response-property-enum-value-added]` — contract risk only.
+  - `7.18.0` `ChannelType.decode("TABLET")` returned `null`, **but** `ChannelResponse` (non-nullable field) threw `MissingKotlinParameterException`.
+  - `7.19.0` threw `IllegalArgumentException` (with outdated KDoc still claiming `null`).
+  - `7.23.0` (PR `#23823`) kept `decode()` strict and added `decodeOrNull()`.
+- All verdicts are explicit and never turn missing data into a pass: `NO_EVIDENCE`, `BASELINE_FAILURE`, `DECODE_FAILURE`, `MEANING_CHANGED`, `DECODED_ONLY`, `ACCEPTED_FOR_CASE`.
 
 ---
 
-## Five-Minute Walkthrough (Offline, Bundled Demo)
+## Honest Status: What Works vs. What Is NOT Proven
 
-Requires **Node.js `>=22.12.0`** (22, 24, or 26 LTS). No external downloads after installing local dependencies.
+| Area                                                             | Status             | Notes                                                                                        |
+| :--------------------------------------------------------------- | :----------------- | :------------------------------------------------------------------------------------------- |
+| TypeScript CLI (`src/`, `dist/cli.js`)                           | **Working**        | 11 commands, `20/20` Vitest tests, offline `npm run demo`, `0` audit vulns                   |
+| OpenAPI Kotlin experiment (`experiment/`, `harness/`)            | **Working**        | Repeatable across 2 fresh `--offline` Gradle runs (`514.4 ms` / `506.8 ms`)                  |
+| Verdict/schema/redaction validator (`scripts/test-verdicts.mjs`) | **Working**        | `5/5` tests passing                                                                          |
+| Unseen synthetic corpus (`scripts/evaluate.mjs`)                 | **Synthetic only** | `TP=12, FP=0, TN=12, FN=0, skipped=1`; misses aliases/destructuring/bracket access by design |
+| Real mobile device builds (Android/iOS)                          | **Not tested**     | Experiment runs on JVM only                                                                  |
+| Real production outage replay (Level C)                          | **Pending**        | SDK candidates shortlisted (`hub4j/github-api#2026`, `#1891`)                                |
+| User interviews / market demand                                  | **Unproven**       | `0` interviews conducted; standalone product decision is currently **HOLD**                  |
+| Linux / macOS CI execution                                       | **Unrun remotely** | Workflow exists in `.github/workflows/ci.yml`; tested locally on Windows 11                  |
 
-```bash
+### When Simpler Existing Tools Are Already Better
+
+- **For `delay = 0` bugs:** A plain **unit test** proves runtime behavior directly, and type-aware ESLint (`@typescript-eslint/prefer-nullish-coalescing` with `ignorePrimitives: { string: true, number: false }`) inspects real types repo-wide — stronger than syntax-only matching.
+- **For API contract diffs:** **`oasdiff`** immediately catches added response enum values at PR time.
+- **Where replay still adds something:** Showing exact release- and entry-point-specific behavior (e.g., `null` vs. `MissingKotlinParameterException` vs. `IllegalArgumentException`) when multiple shipped client versions coexist.
+
+> **Naming & publishing notice:** Public npm names `devcontext` (`aurda012/devcontext`) and `devcontext-cli` are already taken as of 2026-12-20. This repo keeps `"private": true` in `package.json` pending ownership, name, license, and security review.
+
+---
+
+## Project Layout
+
+| Path                      | Role                                                                                                                                                       |
+| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/`                    | DevContext v0.1 CLI source (zero `child_process`, network, or `eval` in `dist/`)                                                                           |
+| `demo/`                   | Disposable scheduling example (`before`, `after`, `recurrence`, near miss, exception, comments/strings, unrelated)                                         |
+| `tests/`                  | Vitest suite (`demo-scheduling`, `replay-approval-storage`, `security-and-cli`, `cli-flows`)                                                               |
+| `experiment/`, `harness/` | Frozen OpenAPI 3.0.3 specs, plans, payloads, and Kotlin/JUnit 5 Gradle harness                                                                             |
+| `evidence/`, `reports/`   | Verified checksums, 2x offline observations, `manifest.json`, `results.json`, `decision.md`                                                                |
+| `scripts/`                | `evaluate.mjs`, `check-licenses.mjs`, `acquire-tools.ps1`, `generate-clients.ps1`, `run-offline-twice.ps1`, `test-verdicts.mjs`, `validate-and-report.mjs` |
+| `docs/`                   | `comparison.md`, `threat-model.md`, `validation-report.md`, `release-checklist.md`, `level-c-candidates.md`, `pilot.md`                                    |
+
+---
+
+## Quick Start (Windows PowerShell)
+
+Requires **Node.js `>=22.12.0`** (22, 24, or 26 LTS). Optional `npm run v3:verify` also requires OpenJDK 17 and cached Gradle `8.12`.
+
+```powershell
+# 1. Install pinned dependencies once
 npm install
-npm run build
+
+# 2. Verify everything runnable on Node (typecheck, lint, format, build, tests, eval, licenses, v3 validator & report)
+npm run verify:all
+
+# 3. Run the bundled offline scheduling demo (temporary isolated state; no real approval granted)
 npm run demo
+
+# 4. Re-run the offline Kotlin/Gradle replay experiment (2x) + verdict tests + report
+npm run v3:verify
 ```
 
-What `devcontext demo` does (in an isolated temp state dir — **no real approval granted**):
+On a fresh clone where `.tools/` and `generated/` do not exist yet:
 
-1. Parses `demo/before/scheduler.ts` (`settings.reminderMinutes || 15`) and `demo/after/scheduler.ts` (`settings.reminderMinutes ?? 15`) with the bundled TypeScript syntax parser (`ts.createSourceFile` only — target config/code is never loaded or executed).
-2. Prints a redacted structural preview and explains why replacing every `||` breaks `settings.title || "Reminder"`.
-3. Replays `logical-or-to-nullish@1.0.0` against before, after, a distinct recurrence (`wait = settings.reminderMinutes || 30`), string/other-property/comment/string-literal near misses, an allowed exception module, and an unrelated negative control.
-4. Shows an unsupported-change **advisory fallback** and prints a fixed-template prompt-safe summary.
-
-### Manual Lifecycle Example Against a Local Copy
-
-```bash
-# Capture an inactive proposal (analyzed directory stays read-only)
-node dist/cli.js capture --project ./demo --before before/scheduler.ts --after after/scheduler.ts --scope before/scheduler.ts --dry-run
-node dist/cli.js capture --project ./demo --before before/scheduler.ts --after after/scheduler.ts --scope before/scheduler.ts
-
-# Replay verification (must pass before review; replace <id> with captured lsn_* ID)
-node dist/cli.js replay <id> --project ./demo --before before/scheduler.ts --after after/scheduler.ts
-
-# Interactive TTY approval ONLY (type exact token `APPROVE <id>@r1`; unattended runs exit 3)
-node dist/cli.js review <id> --project ./demo
-
-# Check a file (exit 0 advisory warning, exit 1 with --fail-on-match, exit 3 incomplete/safety)
-node dist/cli.js check --project ./demo --file examples/recurrence.ts --baseline before/scheduler.ts
-node dist/cli.js check --project ./demo --file examples/near-miss-title.ts
-
-# Preview fixed-template AI summary (no raw source, comments, prose, or paths)
-node dist/cli.js context --project ./demo --file before/scheduler.ts
-
-# Pause on false positive, add counterexample (invalidates approval), revoke, or delete
-node dist/cli.js suspend <id> --project ./demo --reason false-positive
-node dist/cli.js review <id> --project ./demo --add-counterexample-prop title --add-counterexample-kind string --add-counterexample-value Default
-node dist/cli.js revoke <id> --project ./demo
-node dist/cli.js delete <id> --project ./demo
-node dist/cli.js delete --all --dry-run
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\acquire-tools.ps1
+powershell -ExecutionPolicy Bypass -File scripts\generate-clients.ps1
 ```
 
----
+## CLI Commands (`node dist/cli.js`)
 
-## Command Reference & Exit Codes
-
-| Command                                                              | Purpose                                                                          |
-| :------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
-| `devcontext demo`                                                    | Run bundled scheduling demo in isolated temporary state                          |
-| `devcontext capture --before <f> --after <f> --scope <rel>`          | Compare syntax in memory; propose inactive lesson or advisory note               |
-| `devcontext replay <id> --before <f> --after <f>`                    | Replay detector against selected files, synthetic near misses & negative control |
-| `devcontext review <id>`                                             | Interactive TTY approval, `--dismiss`, or `--add-counterexample-*`               |
-| `devcontext check --file <rel> [--baseline <rel>] [--fail-on-match]` | Check selected file against approved valid lessons                               |
-| `devcontext context --file <rel>`                                    | Fixed-template, prompt-safe summary preview (no auto-injection)                  |
-| `devcontext list`                                                    | List lessons stored for the bound project                                        |
-| `devcontext suspend <id> [--reason <code>]`                          | Pause an approved lesson (e.g., `--reason false-positive`)                       |
-| `devcontext revoke <id>`                                             | Revoke an approved lesson                                                        |
-| `devcontext delete <id> \| --all`                                    | Delete a lesson, project store, or all retained state                            |
-| `devcontext doctor`                                                  | Verify Node version, bundled parser, state dir, and approval health              |
+| Command                                                                     | Purpose                                                                                    |
+| :-------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| `demo`                                                                      | Run bundled scheduling demo in isolated temp state                                         |
+| `capture --before <f> --after <f> --scope <rel>`                            | Compare syntax in memory; store inactive proposal or advisory note                         |
+| `replay <id> --before <f> --after <f>`                                      | Replay detector against before/after, recurrence, near misses & negative control           |
+| `review <id>`                                                               | Interactive TTY approval (`APPROVE <id>@r<rev>`), `--dismiss`, or `--add-counterexample-*` |
+| `check --file <rel> [--baseline <rel>] [--fail-on-match]`                   | Check selected file against approved non-expired lessons                                   |
+| `context --file <rel>`                                                      | Preview fixed-template AI summary (no source, comments, prose, or paths)                   |
+| `list` / `suspend <id>` / `revoke <id>` / `delete <id> \| --all` / `doctor` | Lifecycle management, health check, and cleanup                                            |
 
 **Global flags:** `--project <dir>`, `--dry-run`, `--json`, `-h/--help`, `-v/--version`.  
-**Exit codes:** `0` completed (including advisory warnings), `1` findings under explicit `--fail-on-match`, `2` invalid usage, `3` incomplete check, failed replay, or safety/refusal error.
+**Exit codes:** `0` completed (including advisory warnings), `1` findings under `--fail-on-match`, `2` invalid usage, `3` incomplete check, failed replay, or safety/refusal error.
 
-## State Location, Privacy & Cleanup
+## Privacy, State & Manual Antigravity Use
 
-- Analyzed projects are **never written to**.
-- State lives externally per user (`%LOCALAPPDATA%\DevContext` on Windows, `$XDG_DATA_HOME/devcontext` or `~/.local/share/devcontext` on Linux, `~/Library/Application Support/DevContext` on macOS, or explicit absolute `DEVCONTEXT_STATE_DIR`).
-- Delete everything cleanly with `devcontext delete --all`.
-
-## Manual Example for Google Antigravity (No Native Integration Claimed)
-
-Official Google Antigravity documentation (checked 2026-12-20, https://antigravity.google/) states Antigravity discovers rules from `<dir>/AGENTS.md` and `<dir>/.agents/rules/*.md`. DevContext does **not** inject into or modify Antigravity automatically. If you choose to share a reviewed lesson manually (note: pasting into a hosted assistant crosses the offline boundary):
-
-1. Run `node dist/cli.js context --project <dir> --file <rel>`.
-2. Review the fixed-template output confirming it contains no source code, comments, prose, or paths.
-3. Manually paste only the single bullet you want into your own `.agents/rules/` note or prompt:
-   ```markdown
-   - [lsn_example] Rule logical-or-to-nullish@1.0.0 (warning): For property "reminderMinutes", numeric 0 is a valid value; prefer nullish coalescing (??) over logical OR (||) for non-string defaults.
-   ```
+- Analyzed projects stay **read-only**. State lives externally per user (`%LOCALAPPDATA%\DevContext` on Windows, `$XDG_DATA_HOME/devcontext` or `~/.local/share/devcontext` on Linux, `~/Library/Application Support/DevContext` on macOS, or explicit absolute `DEVCONTEXT_STATE_DIR`). Delete everything with `node dist/cli.js delete --all`.
+- No automatic AI injection. For Google Antigravity (rules in `AGENTS.md` or `.agents/rules/*.md`, checked 2026-12-20 at https://antigravity.google/), run `node dist/cli.js context --project <dir> --file <rel>`, review it, and manually copy only the fixed-template bullet if desired (pasting into a hosted assistant crosses the offline boundary).
 
 ## Documentation
 
-- [SECURITY.md](SECURITY.md) · [Threat Model](docs/threat-model.md) · [Comparison Notes](docs/comparison.md)
-- [Validation Report](docs/validation-report.md) · [Release Checklist](docs/release-checklist.md) · [PROJECT_STATUS.md](PROJECT_STATUS.md)
-- [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md) · [LICENSE](LICENSE)
+- [PROJECT_STATUS.md](PROJECT_STATUS.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md)
+- [docs/comparison.md](docs/comparison.md) · [docs/threat-model.md](docs/threat-model.md) · [docs/validation-report.md](docs/validation-report.md) · [docs/release-checklist.md](docs/release-checklist.md)
+- [docs/level-c-candidates.md](docs/level-c-candidates.md) · [docs/pilot.md](docs/pilot.md) · [reports/decision.md](reports/decision.md)
 
 ## License
 

@@ -1,0 +1,30 @@
+openapi: "3.0.3"
+info:
+  title: ChannelApi
+  version: "1.0.0"
+paths:
+  /channel:
+    get:
+      operationId: getChannel
+      responses:
+        "200":
+          description: Current active channel
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChannelResponse"
+components:
+  schemas:
+    ChannelResponse:
+      type: object
+      required:
+        - channel
+      properties:
+        channel:
+          $ref: "#/components/schemas/ChannelType"
+    ChannelType:
+      type: string
+      enum:
+        - ANDROID
+        - IOS
+        - WEB

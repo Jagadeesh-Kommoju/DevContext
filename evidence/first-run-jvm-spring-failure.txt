@@ -1,0 +1,15 @@
+﻿Exception in thread "main" java.lang.RuntimeException: Unknown library: jvm-spring
+Available libraries:
+  jvm-ktor
+  jvm-okhttp4
+  jvm-spring-webclient
+  jvm-spring-restclient
+  jvm-retrofit2
+  multiplatform
+  jvm-volley
+  jvm-vertx
+	at org.openapitools.codegen.DefaultCodegen.setLibrary(DefaultCodegen.java:6456)
+	at org.openapitools.codegen.config.CodegenConfigurator.toClientOptInput(CodegenConfigurator.java:804)
+	at org.openapitools.codegen.cmd.Generate.execute(Generate.java:527)
+	at org.openapitools.codegen.cmd.OpenApiGeneratorCommand.run(OpenApiGeneratorCommand.java:32)
+	at org.openapitools.codegen.OpenAPIGenerator.main(OpenAPIGenerator.java:66)

@@ -1,0 +1,50 @@
+{
+  "planRevision": 1,
+  "frozenAt": "2026-12-20T07:36:00Z",
+  "blindPrediction": false,
+  "note": "OpenAPI Generator #23791 is a known public reproduction case, not a blind prediction.",
+  "levelA": [
+    {
+      "id": "A-7.18-decode-UNKNOWN",
+      "generatorVersion": "7.18.0",
+      "entryPoint": "direct-decode",
+      "input": "UNKNOWN",
+      "predictedOutcome": "returns-null"
+    },
+    {
+      "id": "A-7.19-decode-UNKNOWN",
+      "generatorVersion": "7.19.0",
+      "entryPoint": "direct-decode",
+      "input": "UNKNOWN",
+      "predictedOutcome": "throws-IllegalArgumentException"
+    },
+    {
+      "id": "A-7.23-decode-UNKNOWN",
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decode",
+      "input": "UNKNOWN",
+      "predictedOutcome": "throws-IllegalArgumentException"
+    },
+    {
+      "id": "A-7.23-decodeOrNull-UNKNOWN",
+      "generatorVersion": "7.23.0",
+      "entryPoint": "direct-decodeOrNull",
+      "input": "UNKNOWN",
+      "predictedOutcome": "returns-null"
+    }
+  ],
+  "levelB": {
+    "baselineSpec": "specs/level-b-baseline.yaml",
+    "candidateSpec": "specs/level-b-candidate.yaml",
+    "enumAdded": "TABLET",
+    "controls": ["ANDROID", "IOS"],
+    "invalidControls": ["null", "absent-field"],
+    "syntheticPolicyControls": {
+      "wrong-mapper": "MEANING_CHANGED",
+      "correct-fallback": "ACCEPTED_FOR_CASE",
+      "strict-decoder-when-accept-required": "DECODE_FAILURE",
+      "absent-release-test": "NO_EVIDENCE",
+      "no-expectation": "DECODED_ONLY"
+    }
+  }
+}

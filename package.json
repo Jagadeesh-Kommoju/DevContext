@@ -36,6 +36,10 @@
     "demo": "node dist/cli.js demo",
     "check:licenses": "node scripts/check-licenses.mjs",
     "eval:synthetic": "node scripts/evaluate.mjs",
+    "v3:test": "node --test scripts/test-verdicts.mjs",
+    "v3:report": "node scripts/validate-and-report.mjs .",
+    "v3:verify": "powershell -ExecutionPolicy Bypass -File scripts/run-offline-twice.ps1 && npm run v3:test && npm run v3:report",
+    "verify:all": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm run test:coverage && npm run eval:synthetic && npm run check:licenses && npm run v3:test && npm run v3:report",
     "prepack": "npm run build"
   },
   "dependencies": {

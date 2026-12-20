@@ -3,5 +3,13 @@ coverage
 node_modules
 package-lock.json
 *.tgz
-archive
 tests/fixtures
+.tools
+generated
+build
+.gradle
+harness/build
+harness/.gradle
+evidence
+experiment
+reports
